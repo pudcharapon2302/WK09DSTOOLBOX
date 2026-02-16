@@ -1,0 +1,11 @@
+services:
+  web:
+    build: .
+    container_name: wk09_django
+    ports:
+      - "8000:9000"
+    volumes:
+      # Mount โค้ดในเครื่องเข้าไปใน Container เพื่อให้โค้ดอัปเดตอัตโนมัติเวลาแก้ไข (Hot Reload)
+      - .:/app
+    # ระบุ working_dir ให้ตรงกับตำแหน่งของ manage.py อีกครั้งเมื่อใช้ volume
+    working_dir: /app
